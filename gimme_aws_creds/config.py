@@ -614,14 +614,14 @@ class Config(object):
     def _get_force_classic(self, default_entry):
         """Option to force the Okta Classic login process"""
         ui.default.message(
-            "Do you want to force the Okta Classic login flow? (Okta Identity Engine domains only)\n"
+            "Do you want to force the use of the Okta Classic login process? (Okta Identity Engine domains only)\n"
             "Please answer y or n.")
         while True:
             try:
                 return self._get_user_input_yes_no(
-                    "Force classic login flow", default_entry)
+                    "Force Okta Classic login", default_entry)
             except ValueError:
-                ui.default.warning("Force Classic login flow must be either y or n.")
+                ui.default.warning("Force classic must be either y or n.")
 
     def _get_open_browser(self, default_entry):
         """Option to automatically open the default browser for OIE authentication"""
